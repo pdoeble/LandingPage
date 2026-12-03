@@ -1,0 +1,78 @@
+{
+  "updated": "2026-12-03",
+  "site": {
+    "url": "https://pdoeble.github.io/LandingPage/",
+    "title": "Three ideas · for Richard Levy",
+    "description": "Three ideas for Richard Levy's visit: TimeAttackr, LOAD-ENCODE-AI and Polymer Microtubes.",
+    "noindex": true
+  },
+  "greeting": {
+    "kicker": "For Richard Levy",
+    "headline": "Hi Richard, good to have you over on Wednesday.",
+    "lead": "Before we meet, here are the three ideas we would like to walk through with you. Each one has its own page. <b>Start wherever you like.</b>",
+    "body": "None of this is a finished pitch. Every page shows what runs today, what is still an assumption, and where we would value your view. The pages are drafts and will be updated until Wednesday.",
+    "signoff": "Philip and Marc"
+  },
+  "projects": [
+    {
+      "id": "timeattackr",
+      "name": "TimeAttackr",
+      "tagline": "Every race team deserves a race engineer.",
+      "summary": "Software that reads the data a race car already records and tells the team what to change next. One lap around the Nürburgring in twelve stops, from the pit-wall model to the market and the business case.",
+      "by": "Marc Wodischek · Wodivity, Philip Döbler · Hochschule Esslingen",
+      "url": "https://pdoeble.github.io/timeattackr/",
+      "accent": "#ff5c78"
+    },
+    {
+      "id": "load-encode-ai",
+      "name": "LOAD-ENCODE-AI",
+      "tagline": "Design for how fleets are really used.",
+      "summary": "A compact statistical model of what a vehicle fleet experiences, so engineers can size and test for real use while the raw data stays with its owner. Fifteen stations, from the problem to the team and the plan.",
+      "by": "Tim Martini, Philip Döbler, Sebastian Körner · Hochschule Esslingen",
+      "url": "https://pdoeble.github.io/Load-Encode-AI-Page/",
+      "accent": "#5fc9b0"
+    },
+    {
+      "id": "microtubes",
+      "name": "Polymer Microtubes",
+      "tagline": "Compact heat exchangers from polymer microtubes.",
+      "summary": "Polyamide microtubes for compact heat exchangers: the idea, the first results and where it could go. Page and title are still in preparation.",
+      "by": "Philip Döbler · Hochschule Esslingen",
+      "url": null,
+      "accent": "#f2b94a"
+    }
+  ],
+  "people_intro": "Your hosts on Wednesday.",
+  "people": [
+    {
+      "initials": "PD",
+      "name": "Philip Döbler",
+      "role": "Hochschule Esslingen",
+      "text": "Doctoral researcher: thermal-system development, copula modelling, validation. Involved in all three ideas."
+    },
+    {
+      "initials": "MW",
+      "name": "Marc Wodischek",
+      "role": "Wodivity",
+      "text": "Developed the hybrid strategy software and race-track optimisation of the Mercedes-AMG ONE. Brings TimeAttackr."
+    }
+  ],
+  "meeting": {
+    "summary": "Richard's visit: three ideas (TimeAttackr, LOAD-ENCODE-AI, Polymer Microtubes)",
+    "date": "2026-12-09",
+    "start": "10:00",
+    "end": "12:00",
+    "timezone": "Europe/Berlin",
+    "time_confirmed": false,
+    "location": "",
+    "location_confirmed": false,
+    "agenda_intro": "A proposal for how we would use the time. Tell us if you would rather weight it differently.",
+    "agenda": [
+      {"minutes": 10, "item": "Welcome and a short round of introductions"},
+      {"minutes": 40, "item": "TimeAttackr: the lap, what runs today, the market, the ask"},
+      {"minutes": 30, "item": "LOAD-ENCODE-AI: the method, the evidence so far, the team and the plan"},
+      {"minutes": 20, "item": "Polymer Microtubes: the idea and the first results"},
+      {"minutes": 20, "item": "Open discussion: your view, possible next steps"}
+    ]
+  }
+}

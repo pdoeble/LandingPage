@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//pdoeble//LandingPage//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:Europe/Berlin
+BEGIN:STANDARD
+DTSTART:19961027T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:19810329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:visit-2026-12-09@pdoeble.github.io
+DTSTAMP:20261203T000000Z
+DTSTART;TZID=Europe/Berlin:20261209T100000
+DTEND;TZID=Europe/Berlin:20261209T120000
+SUMMARY:Richard's visit: three ideas (TimeAttackr\, LOAD-ENCODE-AI\, Polyme
+ r Microtubes) (tentative)
+DESCRIPTION:Three ideas: TimeAttackr\, LOAD-ENCODE-AI\, Polymer Microtubes.
+ \n\nTime to be confirmed\; the agenda shows durations.\nAgenda:\n- 10 min 
+  Welcome and a short round of introductions\n- 40 min  TimeAttackr: the la
+ p\, what runs today\, the market\, the ask\n- 30 min  LOAD-ENCODE-AI: the 
+ method\, the evidence so far\, the team and the plan\n- 20 min  Polymer Mi
+ crotubes: the idea and the first results\n- 20 min  Open discussion: your 
+ view\, possible next steps\n\nPages: https://pdoeble.github.io/LandingPage
+ /
+URL:https://pdoeble.github.io/LandingPage/
+STATUS:TENTATIVE
+END:VEVENT
+END:VCALENDAR

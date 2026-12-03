@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{robots}}<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0f15'/%3E%3Ccircle cx='9' cy='16' r='3.4' fill='%23ff5c78'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%235fc9b0'/%3E%3Ccircle cx='23' cy='16' r='3.4' fill='%23f2b94a'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#0a0f15;--text:#f2f6f8;--soft:#c3d0d8;--muted:#8fa1ad;--line:rgba(170,195,215,.16);--acc:#57e9ff;
+  --font:'Inter','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(900px 520px at 88% -8%,rgba(87,233,255,.10),transparent 60%),radial-gradient(760px 440px at -5% 28%,rgba(255,92,120,.09),transparent 60%),radial-gradient(820px 520px at 60% 112%,rgba(95,201,176,.12),transparent 60%);background-attachment:fixed}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--pad)}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0}
+.brand{font-weight:700;letter-spacing:.06em;font-size:13px;color:var(--muted);text-transform:uppercase}
+nav.jump{display:flex;gap:22px;font-size:14px;font-weight:600;color:var(--muted)}
+nav.jump a{text-decoration:none;transition:color .2s}nav.jump a:hover{color:#fff}
+.hero{padding:clamp(40px,8vw,110px) 0 clamp(30px,5vw,60px)}
+.kick{display:flex;flex-wrap:wrap;align-items:center;gap:11px;margin:0 0 18px;font-size:14px;font-weight:700;color:var(--acc)}
+.kick::before{content:'';width:26px;height:3px;border-radius:2px;background:currentColor}
+.kick em{font-style:normal;font-weight:400;color:var(--muted)}
+h1{margin:0;font-size:clamp(36px,5vw,66px);line-height:1.04;letter-spacing:-.03em;font-weight:700;text-wrap:balance;max-width:14em}
+.lead{font-size:clamp(18px,1.5vw,22px);color:var(--soft);max-width:34em;margin:22px 0 0;text-wrap:pretty}
+.lead b{color:#fff}
+.body{color:var(--muted);max-width:40em;margin:16px 0 0}
+.sign{margin:26px 0 0;color:var(--soft)}.sign b{color:#fff}
+section{padding:clamp(28px,4vw,56px) 0}
+h2{margin:0 0 6px;font-size:clamp(26px,2.6vw,36px);letter-spacing:-.025em;line-height:1.1}
+.sub{margin:0 0 28px;color:var(--muted);max-width:40em}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tile{position:relative;display:flex;flex-direction:column;gap:12px;padding:26px 26px 24px;border:1px solid var(--line);border-top:3px solid var(--sc);background:rgba(17,24,33,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:18px;text-decoration:none;color:inherit;min-height:310px;transition:transform .2s,border-color .2s,box-shadow .2s}
+a.tile:hover{transform:translateY(-3px);border-color:var(--sc);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.tile .n{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sc)}
+.tile h3{margin:0;font-size:24px;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+.tile p{margin:0;color:var(--soft);font-size:15.5px;flex:1}
+.tile .by{font-size:13px;color:var(--muted)}
+.tile .cta{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff;margin-top:4px}
+.tile .cta svg{width:16px;height:16px;transition:transform .2s}
+a.tile:hover .cta svg{transform:translateX(4px)}
+.tile.soon{border-style:dashed}.tile.soon .cta{color:var(--muted)}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.person{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:22px;border:1px solid var(--line);border-radius:18px;background:rgba(17,24,33,.6)}
+.person i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,rgba(87,233,255,.28),rgba(255,92,120,.28));font-style:normal;font-weight:700;letter-spacing:.02em}
+.person b{display:block;font-size:18px}
+.person span{display:block;color:var(--acc);font-size:14px;font-weight:600;margin:2px 0 8px}
+.person p{margin:0;color:var(--soft);font-size:15px}
+.meet{display:grid;grid-template-columns:minmax(260px,1fr) 2fr;gap:18px;align-items:start}
+.when{padding:24px;border:1px solid var(--line);border-radius:18px;background:rgba(17,24,33,.6)}
+.when b{display:block;font-size:22px;letter-spacing:-.02em;line-height:1.2}
+.when .t{display:block;margin-top:6px;font-size:17px;color:var(--soft)}
+.when .l{display:block;margin-top:6px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:12px 20px;border-radius:99px;background:#fff;color:#0a1018;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(255,255,255,.18)}
+.btn svg{width:17px;height:17px}
+.when small{display:block;margin-top:12px;color:var(--muted);font-size:13px;line-height:1.45}
+ol.agenda{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:18px;background:rgba(17,24,33,.6);overflow:hidden}
+ol.agenda li{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:16px 22px;border-top:1px solid var(--line)}
+ol.agenda li:first-child{border-top:0}
+ol.agenda li b{font-variant-numeric:tabular-nums;color:var(--acc);white-space:nowrap}
+ol.agenda li span{color:var(--soft)}
+footer{padding:36px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:30px;display:flex;flex-wrap:wrap;gap:8px 22px}
+footer a{color:var(--soft)}
+@media (max-width:900px){.tiles{grid-template-columns:1fr}.meet{grid-template-columns:1fr}.tile{min-height:0}}
+@media (max-width:640px){nav.jump{display:none}ol.agenda li{grid-template-columns:1fr;gap:4px}body{background-attachment:scroll}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand">Three ideas · for Richard Levy</div>
+  <nav class="jump" aria-label="On this page">{{nav}}<a href="#people">People</a><a href="#wednesday">Wednesday</a></nav>
+</header>
+
+<section class="hero">
+  <p class="kick">{{kicker}} <em>· {{date_long}}</em></p>
+  <h1>{{headline}}</h1>
+  <p class="lead">{{lead}}</p>
+  <p class="body">{{body}}</p>
+  <p class="sign"><b>{{signoff}}</b></p>
+</section>
+
+<section id="ideas">
+  <h2>Three ideas, three pages</h2>
+  <p class="sub">Each page stands on its own. Open them in any order; every page links back here and to the other two.</p>
+  <div class="tiles">
+{{tiles}}
+  </div>
+</section>
+
+<section id="people">
+  <h2>Who you will meet</h2>
+  <p class="sub">{{people_intro}}</p>
+  <div class="people">
+{{people}}
+  </div>
+</section>
+
+<section id="wednesday">
+  <h2>Wednesday</h2>
+  <p class="sub">{{agenda_intro}}</p>
+  <div class="meet">
+    <div class="when">
+      <b>{{date_long}}</b>
+      <span class="t">{{time_text}}</span>
+      <span class="l">{{location_text}}</span>
+      <a class="btn" href="{{ics_name}}" download="{{ics_name}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Add to calendar (.ics)</a>
+      <small>{{ics_note}}</small>
+    </div>
+    <ol class="agenda">
+{{agenda}}
+    </ol>
+  </div>
+</section>
+
+<footer><span>Drafts, not pitches: the pages are updated until Wednesday.</span><a href="{{site_url}}">{{site_url_text}}</a><span>Last change {{updated}}</span></footer>
+</div>
+</body>
+</html>
