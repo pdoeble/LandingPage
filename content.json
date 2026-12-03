@@ -130,7 +130,7 @@
     "time_confirmed": true,
     "location": "University of Applied Sciences Esslingen, Esslingen am Neckar",
     "location_confirmed": false,
-    "sequence": 2,
+    "sequence": 3,
     "agenda_intro": "The plan for your day. Let us know if you would like to adjust anything.",
     "agenda": [
       {"minutes": 15, "item": "Arrival and welcome with Philip"},
