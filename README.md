@@ -25,7 +25,7 @@ Open `index.html` in a browser to review. Then commit `content.json` together wi
 
 ### Fields
 
-- `meeting.start`, `meeting.end`, `meeting.time_confirmed`: until `time_confirmed` is `true` the page shows "Time to be confirmed", the agenda shows durations and the calendar entry is tentative. The durations must add up to the slot; the build refuses otherwise.
+- `meeting.start`, `meeting.end`, `meeting.time_confirmed`: until `time_confirmed` is `true` the page shows "Time to be confirmed", the agenda shows durations and the calendar entry is tentative. The durations must add up to the slot; the build refuses otherwise. An agenda item with `"approx": true` is shown as "approx. 14:15".
 - `meeting.location`, `meeting.location_confirmed`: with a place but `location_confirmed: false` the page reads "<place> · exact meeting point to follow". Without a place it reads "Location to be confirmed".
 - `meeting.sequence`: raise it by one whenever time or place change. Calendars that already imported the file then replace the old entry.
 - `projects`: one tile per project page. With `url: null` the tile says "Page in preparation".

@@ -133,6 +133,16 @@ class BuildTest(unittest.TestCase):
         self.assertIn("LOCATION:Hochschule Esslingen\\, Building X\\, Room 1", ics.decode())
         self.assertNotIn("(tentative)", ics.decode())
 
+    def test_approximate_start_is_labelled(self) -> None:
+        content = copy.deepcopy(self.content)
+        content["meeting"].update({"time_confirmed": True, "start": "10:00", "end": "11:00",
+                                   "agenda": [{"minutes": 30, "item": "Talk"},
+                                              {"minutes": 30, "approx": True, "item": "Tour"}]})
+        html, ics, _ = build.render(content)
+        self.assertIn("<b>10:00</b><span>Talk</span>", html.decode())
+        self.assertIn("<b>approx. 10:30</b><span>Tour</span>", html.decode())
+        self.assertIn("- approx. 10:30  Tour", ics.decode().replace("\r\n ", ""))
+
     def test_agenda_must_fill_the_slot(self) -> None:
         content = copy.deepcopy(self.content)
         content["meeting"]["agenda"][0]["minutes"] += 5

@@ -80,7 +80,10 @@ def tz_label(meeting: dict, day: dt.date) -> str:
 
 
 def agenda_times(meeting: dict) -> list[str]:
-    """Clock time of every agenda item, counted from the start. Fails if the items do not fill the slot."""
+    """Clock time of every agenda item, counted from the start. Fails if the items do not fill the slot.
+
+    An item with "approx": true starts at about that time and is labelled "approx. HH:MM".
+    """
     day = parse_date(meeting["date"])
     start = dt.datetime.combine(day, parse_time(meeting["start"]))
     end = dt.datetime.combine(day, parse_time(meeting["end"]))
@@ -89,7 +92,7 @@ def agenda_times(meeting: dict) -> list[str]:
         raise ValueError(f"The agenda adds up to {total} minutes; the slot {meeting['start']}-{meeting['end']} does not match")
     labels, cursor = [], start
     for item in meeting["agenda"]:
-        labels.append(cursor.strftime("%H:%M"))
+        labels.append(("approx. " if item.get("approx") else "") + cursor.strftime("%H:%M"))
         cursor += dt.timedelta(minutes=int(item["minutes"]))
     return labels
 

@@ -65,7 +65,7 @@ ul.contact a[target]::after{content:' \2197';font-size:12px;opacity:.7}
 .btn svg{width:17px;height:17px}
 .when small{display:block;margin-top:12px;color:var(--muted);font-size:13px;line-height:1.45}
 ol.agenda{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:18px;background:rgba(17,24,33,.6);overflow:hidden}
-ol.agenda li{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:16px 22px;border-top:1px solid var(--line)}
+ol.agenda li{display:grid;grid-template-columns:124px 1fr;gap:16px;padding:16px 22px;border-top:1px solid var(--line)}
 ol.agenda li:first-child{border-top:0}
 ol.agenda li b{font-variant-numeric:tabular-nums;color:var(--acc);white-space:nowrap}
 ol.agenda li span{color:var(--soft)}
@@ -79,8 +79,8 @@ footer a{color:var(--soft)}
 <body>
 <div class="wrap">
 <header class="top">
-  <div class="brand">Three ideas · for Richard Levy</div>
-  <nav class="jump" aria-label="On this page">{{nav}}<a href="#people">People</a><a href="#wednesday">Wednesday</a></nav>
+  <div class="brand">Three ideas · for Richard</div>
+  <nav class="jump" aria-label="On this page">{{nav}}<a href="#people">Team</a><a href="#wednesday">Wednesday</a></nav>
 </header>
 
 <section class="hero">
@@ -100,7 +100,7 @@ footer a{color:var(--soft)}
 </section>
 
 <section id="people">
-  <h2>Who you will meet</h2>
+  <h2>The team for your visit</h2>
   <p class="sub">{{people_intro}}</p>
 {{people}}
 </section>
@@ -122,7 +122,7 @@ footer a{color:var(--soft)}
   </div>
 </section>
 
-<footer><span>Drafts, not pitches: the pages are updated until Wednesday.</span><a href="{{site_url}}">{{site_url_text}}</a><span>Last change {{updated}}</span></footer>
+<footer><span>Work in progress: the pages will be updated until Wednesday.</span><a href="{{site_url}}">{{site_url_text}}</a><span>Last change {{updated}}</span></footer>
 </div>
 </body>
 </html>

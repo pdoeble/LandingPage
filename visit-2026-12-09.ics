@@ -23,20 +23,21 @@ END:VTIMEZONE
 BEGIN:VEVENT
 UID:visit-2026-12-09@pdoeble.github.io
 DTSTAMP:20261203T000000Z
-SEQUENCE:1
+SEQUENCE:2
 DTSTART;TZID=Europe/Berlin:20261209T110000
 DTEND;TZID=Europe/Berlin:20261209T150000
 SUMMARY:Esslingen visit: MICROTUBES\, LOAD-ENCODE-AI and TimeAttackr
 DESCRIPTION:Three ideas: TimeAttackr\, LOAD-ENCODE-AI\, MICROTUBES.\n\nAgen
- da:\n- 11:00  Welcome with Philip. Pitch: MICROTUBES\, polymer hollow-fibr
- e heat exchangers\n- 11:30  Tim Martini joins. Pitch: LOAD-ENCODE-AI\, des
- igning for how fleets are really used\n- 12:00  Lunch in Esslingen's old t
- own\n- 13:00  Pitch: TimeAttackr\, a race engineer for every team\n- 13:30
-   Questions and discussion: your view\, possible next steps\n- 14:00  Tour
- : Rennstall Esslingen\, the Formula Student team\, and the test benches\, 
- including the tyre test bench\n\nExact meeting point to follow.\n\nPages: 
- https://pdoeble.github.io/LandingPage/
-LOCATION:Hochschule Esslingen\, Esslingen am Neckar
+ da:\n- 11:00  Arrival and welcome with Philip\n- 11:15  First pitch: MICRO
+ TUBES\, polymer hollow-fibre heat exchangers\n- 11:45  Second pitch\, with
+  Tim: LOAD-ENCODE-AI\, designing for how fleets are really used\n- 12:15  
+ Lunch in Esslingen's old town\n- 13:15  Third pitch\, with Marc: TimeAttac
+ kr\, a race engineer for every team\n- 13:45  Q&A: your view and possible 
+ next steps\n- approx. 14:15  Tour: Rennstall Esslingen\, the Formula Stude
+ nt team\, and the test benches\; Daniel shows you the tyre test bench\n\nE
+ xact meeting point to follow.\n\nPages: https://pdoeble.github.io/LandingP
+ age/
+LOCATION:University of Applied Sciences Esslingen\, Esslingen am Neckar
 URL:https://pdoeble.github.io/LandingPage/
 STATUS:CONFIRMED
 END:VEVENT
