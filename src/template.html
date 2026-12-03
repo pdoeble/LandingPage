@@ -35,7 +35,7 @@ h2{margin:0 0 6px;font-size:clamp(26px,2.6vw,36px);letter-spacing:-.025em;line-h
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .tile{position:relative;display:flex;flex-direction:column;gap:12px;padding:26px 26px 24px;border:1px solid var(--line);border-top:3px solid var(--sc);background:rgba(17,24,33,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:18px;text-decoration:none;color:inherit;min-height:310px;transition:transform .2s,border-color .2s,box-shadow .2s}
 a.tile:hover{transform:translateY(-3px);border-color:var(--sc);box-shadow:0 18px 50px rgba(0,0,0,.45)}
-.tile .n{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sc)}
+.tile .n{font-size:14px;font-weight:700;letter-spacing:.01em;color:var(--sc)}
 .tile h3{margin:0;font-size:24px;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
 .tile p{margin:0;color:var(--soft);font-size:15.5px;flex:1}
 .tile .by{font-size:13px;color:var(--muted)}
@@ -72,7 +72,7 @@ ol.agenda li span{color:var(--soft)}
 footer{padding:36px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:30px;display:flex;flex-wrap:wrap;gap:8px 22px}
 footer a{color:var(--soft)}
 @media (max-width:900px){.tiles{grid-template-columns:1fr}.meet{grid-template-columns:1fr}.tile{min-height:0}}
-@media (max-width:640px){nav.jump{display:none}ol.agenda li{grid-template-columns:1fr;gap:4px}body{background-attachment:scroll}}
+@media (max-width:640px){header.top{flex-wrap:wrap;gap:10px;padding:16px 0 6px}nav.jump{width:100%;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}nav.jump::-webkit-scrollbar{display:none}nav.jump a{flex:none;padding:9px 14px;border:1px solid var(--line);border-radius:99px;background:rgba(17,24,33,.6);color:var(--soft)}ol.agenda li{grid-template-columns:1fr;gap:4px}body{background-attachment:scroll}ul.contact{gap:10px 18px}ul.contact a{display:inline-block;padding:3px 0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -93,7 +93,7 @@ footer a{color:var(--soft)}
 
 <section id="ideas">
   <h2>Three ideas, three pages</h2>
-  <p class="sub">Each page stands on its own. Open them in any order; every page links back here and to the other two.</p>
+  <p class="sub">Each page stands on its own. Open them in any order. Every page links back here and to the other two.</p>
   <div class="tiles">
 {{tiles}}
   </div>

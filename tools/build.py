@@ -241,7 +241,7 @@ def render_ics(content: dict) -> bytes:
         labels = [f'{int(item["minutes"])} min' for item in meeting["agenda"]]
     lines = ["Three ideas: " + ", ".join(p["name"] for p in content["projects"]) + ".", ""]
     if not meeting.get("time_confirmed"):
-        lines.append("Time to be confirmed; the agenda shows durations.")
+        lines.append("Time to be confirmed. The agenda shows durations.")
     lines.append("Agenda:")
     lines += [f"- {label}  {item['item']}" for label, item in zip(labels, meeting["agenda"])]
     if meeting.get("location") and not meeting.get("location_confirmed"):
