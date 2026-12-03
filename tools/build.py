@@ -117,11 +117,49 @@ def render_nav(projects: list[dict]) -> str:
     return "".join(f'<a href="#{esc(p["id"])}">{esc(p["name"])}</a>' for p in projects)
 
 
-def render_people(people: list[dict]) -> str:
-    return "\n".join(
-        f'    <div class="person"><i aria-hidden="true">{esc(p["initials"])}</i><div><b>{esc(p["name"])}</b>'
-        f'<span>{esc(p["role"])}</span><p>{esc(p["text"])}</p></div></div>'
-        for p in people)
+def tel_uri(phone: str) -> str:
+    """'+49 172 8456611' -> 'tel:+491728456611'. Numbers must be written in international form."""
+    digits = re.sub(r"[^\d+]", "", phone)
+    if not re.fullmatch(r"\+\d{6,15}", digits):
+        raise ValueError(f"Write the phone number in international form, e.g. +49 172 1234567: {phone!r}")
+    return "tel:" + digits
+
+
+def render_avatar(person: dict) -> str:
+    photo = person.get("photo")
+    if not photo:
+        return f'<i aria-hidden="true">{esc(person["initials"])}</i>'
+    if not (ROOT / photo).is_file():
+        raise ValueError(f"Photo {photo} of {person['name']} is missing")
+    return f'<img src="{esc(photo)}" alt="" width="64" height="64" loading="lazy" decoding="async">'
+
+
+def render_contacts(person: dict) -> str:
+    links = []
+    if person.get("email"):
+        links.append(f'<a href="mailto:{esc(person["email"])}">{esc(person["email"])}</a>')
+    if person.get("phone"):
+        links.append(f'<a href="{esc(tel_uri(person["phone"]))}">{esc(person["phone"])}</a>')
+    if person.get("linkedin"):
+        links.append(f'<a href="{esc(person["linkedin"])}" target="_blank" rel="noopener">LinkedIn</a>')
+    if person.get("profile"):
+        links.append(f'<a href="{esc(person["profile"])}" target="_blank" rel="noopener">University profile</a>')
+    if not links:
+        return ""
+    return '<ul class="contact">' + "".join(f"<li>{link}</li>" for link in links) + "</ul>"
+
+
+def render_person(person: dict) -> str:
+    return (f'      <div class="person">{render_avatar(person)}<div><b>{esc(person["name"])}</b>'
+            f'<span>{esc(person["role"])}</span><p>{esc(person["text"])}</p>{render_contacts(person)}</div></div>')
+
+
+def render_people(groups: list[dict]) -> str:
+    parts = []
+    for group in groups:
+        cards = "\n".join(render_person(p) for p in group["members"])
+        parts.append(f'  <h3 class="grp">{esc(group["group"])}</h3>\n  <div class="people">\n{cards}\n  </div>')
+    return "\n".join(parts)
 
 
 def render_agenda(meeting: dict) -> str:
@@ -141,15 +179,21 @@ def time_text(meeting: dict, day: dt.date) -> str:
 
 
 def location_text(meeting: dict) -> str:
-    if meeting.get("location_confirmed") and meeting.get("location"):
-        return meeting["location"]
-    return "Location to be confirmed"
+    place = meeting.get("location")
+    if not place:
+        return "Location to be confirmed"
+    if meeting.get("location_confirmed"):
+        return place
+    return f"{place} · exact meeting point to follow"
 
 
 def ics_note(meeting: dict) -> str:
-    if meeting.get("time_confirmed") and meeting.get("location_confirmed"):
-        return "Opens in Outlook, Apple Calendar or Google Calendar."
-    return "The entry is marked tentative until time and place are fixed. We will send an update."
+    if not meeting.get("time_confirmed"):
+        return "The entry is marked tentative until the time is fixed. We will send an update."
+    note = "Opens in Outlook, Apple Calendar or Google Calendar."
+    if not meeting.get("location_confirmed"):
+        note += " We will send the exact meeting point."
+    return note
 
 
 # ---------------------------------------------------------------- calendar file
@@ -186,7 +230,8 @@ def render_ics(content: dict) -> bytes:
     start = dt.datetime.combine(day, parse_time(meeting["start"]))
     end = dt.datetime.combine(day, parse_time(meeting["end"]))
     stamp = dt.datetime.combine(parse_date(content["updated"]), dt.time(0, 0))
-    confirmed = bool(meeting.get("time_confirmed")) and bool(meeting.get("location_confirmed"))
+    # The event counts as fixed once the time is; a missing meeting point does not make it tentative.
+    confirmed = bool(meeting.get("time_confirmed"))
     if meeting.get("time_confirmed"):
         labels = agenda_times(meeting)
     else:
@@ -196,6 +241,8 @@ def render_ics(content: dict) -> bytes:
         lines.append("Time to be confirmed; the agenda shows durations.")
     lines.append("Agenda:")
     lines += [f"- {label}  {item['item']}" for label, item in zip(labels, meeting["agenda"])]
+    if meeting.get("location") and not meeting.get("location_confirmed"):
+        lines += ["", "Exact meeting point to follow."]
     lines += ["", f"Pages: {content['site']['url']}"]
     summary = meeting["summary"] if confirmed else meeting["summary"] + " (tentative)"
     event = [
@@ -204,6 +251,9 @@ def render_ics(content: dict) -> bytes:
         "BEGIN:VEVENT",
         f'UID:visit-{meeting["date"]}@pdoeble.github.io',
         f'DTSTAMP:{stamp.strftime("%Y%m%dT%H%M%SZ")}',
+        # Raise meeting.sequence in content.json on every change of time or place, so that calendars
+        # which already imported the entry replace it instead of keeping the old one.
+        f'SEQUENCE:{int(meeting.get("sequence", 0))}',
         f'DTSTART;TZID={zone}:{start.strftime("%Y%m%dT%H%M%S")}',
         f'DTEND;TZID={zone}:{end.strftime("%Y%m%dT%H%M%S")}',
         f"SUMMARY:{ics_escape(summary)}",

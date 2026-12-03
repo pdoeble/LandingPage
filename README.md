@@ -1,13 +1,14 @@
 # Landing Page · three ideas for Richard Levy
 
-One static page for Richard Levy's visit on Wednesday, 9 December 2026: a greeting, three tiles that open the project pages, who he will meet, the agenda, and a calendar file to download. Built from `content.json`, published with GitHub Pages.
+One static page for Richard Levy's visit on Wednesday, 9 December 2026: a greeting, three tiles that open the project pages, the people he will meet with photo and contact details, the plan for the day, and a calendar file to download. Built from `content.json`, published with GitHub Pages.
 
 | | |
 | --- | --- |
-| Address | <https://pdoeble.github.io/LandingPage/> (live once the repository is public and Pages is on, see below) |
-| Pages linked | TimeAttackr <https://pdoeble.github.io/timeattackr/> · LOAD-ENCODE-AI <https://pdoeble.github.io/Load-Encode-AI-Page/> · Polymer Microtubes (address to follow) |
+| Address | <https://pdoeble.github.io/LandingPage/>, online since 3 December 2026 |
+| Pages linked | TimeAttackr <https://pdoeble.github.io/timeattackr/> · LOAD-ENCODE-AI <https://pdoeble.github.io/Load-Encode-AI-Page/> · MICROTUBES <https://pdoeble.github.io/Microtubes-Page/> |
 | Editable content | `content.json` |
 | Layout | `src/template.html` |
+| Portraits | `img/<name>.jpg`, 192 × 192 px |
 | Built files | `index.html`, `visit-2026-12-09.ics` (committed, served as they are) |
 
 ## Edit, build, check
@@ -20,29 +21,32 @@ python tools/build.py --check    # are the built files current? exit code 1 if n
 python -m unittest discover -s tests -v
 ```
 
-Open `index.html` in a browser to review. Then commit `content.json` together with the built files.
+Open `index.html` in a browser to review. Then commit `content.json` together with the built files. Every push to `main` is online about a minute later.
 
-### What to fill in before the link goes out
+### Fields
 
-- `meeting.start`, `meeting.end`, `meeting.time_confirmed`: the page shows "Time to be confirmed" and the calendar entry is marked tentative until `time_confirmed` is `true`. The agenda then shows durations instead of clock times. The durations must add up to the slot; the build refuses otherwise.
-- `meeting.location`, `meeting.location_confirmed`: same mechanism for the place.
-- `projects[2].url`: the Microtubes page. While it is `null`, the tile says "Page in preparation". The other two project pages link to `#microtubes` on this page until the address exists.
-- `people`: the hosts. Add a person per entry (`initials`, `name`, `role`, `text`). Only say what is already public on the linked pages or released for this page.
+- `meeting.start`, `meeting.end`, `meeting.time_confirmed`: until `time_confirmed` is `true` the page shows "Time to be confirmed", the agenda shows durations and the calendar entry is tentative. The durations must add up to the slot; the build refuses otherwise.
+- `meeting.location`, `meeting.location_confirmed`: with a place but `location_confirmed: false` the page reads "<place> · exact meeting point to follow". Without a place it reads "Location to be confirmed".
+- `meeting.sequence`: raise it by one whenever time or place change. Calendars that already imported the file then replace the old entry.
+- `projects`: one tile per project page. With `url: null` the tile says "Page in preparation".
+- `people`: groups (`group`, `members`). Per person `initials`, `name`, `role`, `text`, and optionally `photo` (a file under `img/`), `email`, `phone` (international form, e.g. `+49 172 1234567`), `linkedin`, `profile`. Empty fields are left out of the card; a person without a photo gets the initials.
 - `greeting`: `lead` may contain `<b>`; everything else is plain text and escaped by the build.
-- `updated`: date of the last content change; it is shown in the footer and used as the calendar stamp.
+- `updated`: date of the last content change; shown in the footer and used as the calendar stamp.
 
-## Publish
+### Portraits
 
-The repository was created private. GitHub Pages in the Free plan serves only public repositories, so the page goes live in two steps, both on Philip's say-so:
+The photos of Philip Döbler, Marc Wodischek, Tim Martini, Michael Auerbach and Franz Berndt are taken from the profile pictures of the BMFTR proposal folder, Daniel Zenneck's from the Rennstall Esslingen team photos, cropped the same way: square, head and shoulders, face centred, room above the head for the round frame. Philip released photos and contact details for this page on 3 December 2026. A new portrait: square crop, scaled to 192 × 192 px, JPEG, saved as `img/<first>-<last>.jpg`.
+
+## Publishing settings
+
+Public repository, GitHub Pages from `main`, folder `/`. The page carries `noindex`; whoever has the address can read it, including the contact details.
 
 ```powershell
-gh repo edit pdoeble/LandingPage --visibility public --accept-visibility-change-consequences
-gh api -X POST repos/pdoeble/LandingPage/pages -f build_type=legacy -f "source[branch]=main" -f "source[path]=/"
+gh api repos/pdoeble/LandingPage/pages --jq ".status + ' ' + .html_url"   # state of the site
+gh api -X DELETE repos/pdoeble/LandingPage/pages                          # take the site down
 ```
 
-After that every push to `main` is online about a minute later. Check with `gh api repos/pdoeble/LandingPage/pages --jq .html_url`. The page carries `noindex`; whoever has the address can read it.
-
-To take it down: `gh api -X DELETE repos/pdoeble/LandingPage/pages`, or make the repository private again.
+Taking the site down or making the repository private again does not remove what is in the Git history or what was copied in the meantime.
 
 ## Cross-links
 
@@ -50,8 +54,8 @@ Each project page links back here and to the other two:
 
 - TimeAttackr: header navigation in `src/canvas/document.html` of `pdoeble/TimeAttackrFiles`, published with `tools/publish_site.py --push`.
 - LOAD-ENCODE-AI: header in `src/document.html` of `pdoeble/Load-Encode-AI`, published with `tools/publish_page.py --push` (`--allow-draft` while the edition is a draft).
-- Polymer Microtubes: to be added by the page's own repository once it exists.
+- MICROTUBES: header of `pdoeble/Microtubes-Page`, maintained in that page's own sources.
 
 ## Calendar file
 
-`visit-<date>.ics` is one event in `Europe/Berlin` with its own `VTIMEZONE` block, the agenda in the description, and the page address. `STATUS` is `TENTATIVE` until time and place are confirmed, `CONFIRMED` afterwards. Lines are folded at 75 octets as the standard requires.
+`visit-<date>.ics` is one event in `Europe/Berlin` with its own `VTIMEZONE` block, the agenda in the description, the place and the page address. `STATUS` is `TENTATIVE` until the time is confirmed and `CONFIRMED` afterwards; an open meeting point does not make it tentative but is noted in the description. Lines are folded at 75 octets as the standard requires.

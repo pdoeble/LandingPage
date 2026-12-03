@@ -3,7 +3,7 @@
   "site": {
     "url": "https://pdoeble.github.io/LandingPage/",
     "title": "Three ideas · for Richard Levy",
-    "description": "Three ideas for Richard Levy's visit: TimeAttackr, LOAD-ENCODE-AI and Polymer Microtubes.",
+    "description": "Three ideas for Richard Levy's visit: TimeAttackr, LOAD-ENCODE-AI and MICROTUBES.",
     "noindex": true
   },
   "greeting": {
@@ -34,45 +34,111 @@
     },
     {
       "id": "microtubes",
-      "name": "Polymer Microtubes",
-      "tagline": "Compact heat exchangers from polymer microtubes.",
-      "summary": "Polyamide microtubes for compact heat exchangers: the idea, the first results and where it could go. Page and title are still in preparation.",
-      "by": "Philip Döbler · Hochschule Esslingen",
-      "url": null,
+      "name": "MICROTUBES",
+      "tagline": "Thousands of thin tubes. One cooler.",
+      "summary": "Polymer hollow-fibre heat exchangers: proven in motorsport, made affordable by a patent-pending joining process. Fifteen stations, from why coolers are big to the plan for 2027 and 2028.",
+      "by": "Thermal management group of Prof. Auerbach · Hochschule Esslingen",
+      "url": "https://pdoeble.github.io/Microtubes-Page/",
       "accent": "#f2b94a"
     }
   ],
-  "people_intro": "Your hosts on Wednesday.",
+  "people_intro": "Your hosts on Wednesday, and the professors at Hochschule Esslingen who support the ideas.",
   "people": [
     {
-      "initials": "PD",
-      "name": "Philip Döbler",
-      "role": "Hochschule Esslingen",
-      "text": "Doctoral researcher: thermal-system development, copula modelling, validation. Involved in all three ideas."
+      "group": "Your hosts",
+      "members": [
+        {
+          "initials": "PD",
+          "name": "Philip Döbler",
+          "role": "Hochschule Esslingen",
+          "text": "Doctoral researcher: thermal-system development, copula modelling, validation. Involved in all three ideas and your host for the day.",
+          "photo": "img/philip-doebler.jpg",
+          "email": "philip.doebler@hs-esslingen.de",
+          "phone": "+49 1577 6030064",
+          "linkedin": "https://www.linkedin.com/in/philip-d%C3%B6bler-0a9557163/",
+          "profile": "https://www.hs-esslingen.de/personen/philip-doebler"
+        },
+        {
+          "initials": "MW",
+          "name": "Marc Wodischek",
+          "role": "Wodivity",
+          "text": "Developed the hybrid strategy software and race-track optimisation of the Mercedes-AMG ONE. Brings TimeAttackr.",
+          "photo": "img/marc-wodischek.jpg",
+          "email": "marc.wodischek@wodivity.de",
+          "phone": "+49 172 8456611",
+          "linkedin": "https://www.linkedin.com/in/marc-wodischek-71604981/",
+          "profile": null
+        },
+        {
+          "initials": "TM",
+          "name": "Dr.-Ing. Tim Martini",
+          "role": "Formerly Hochschule Esslingen",
+          "text": "Just completed his doctorate at the University of Stuttgart: emulating road testing to tune rule-based operating strategies from data. Co-developer of LOAD-ENCODE-AI; joins at 11:30.",
+          "photo": "img/tim-martini.jpg",
+          "email": "tim.martini16@gmail.com",
+          "phone": null,
+          "linkedin": "https://www.linkedin.com/in/tim-martini-741885427/",
+          "profile": null
+        },
+        {
+          "initials": "DZ",
+          "name": "Daniel Zenneck",
+          "role": "Rennstall Esslingen",
+          "text": "Tyre test bench and vehicle dynamics with the Formula Student team of Hochschule Esslingen. Your contact for the test benches on the afternoon tour.",
+          "photo": "img/daniel-zenneck.jpg",
+          "email": null,
+          "phone": null,
+          "linkedin": null,
+          "profile": null
+        }
+      ]
     },
     {
-      "initials": "MW",
-      "name": "Marc Wodischek",
-      "role": "Wodivity",
-      "text": "Developed the hybrid strategy software and race-track optimisation of the Mercedes-AMG ONE. Brings TimeAttackr."
+      "group": "Supporting professors",
+      "members": [
+        {
+          "initials": "MA",
+          "name": "Prof. Dr.-Ing. Michael Auerbach",
+          "role": "Hochschule Esslingen",
+          "text": "Vice Dean of the Faculty of Mobility and Technology and head of the thermal management group behind MICROTUBES. Works on electric, electrified and combustion-engine vehicle powertrains.",
+          "photo": "img/michael-auerbach.jpg",
+          "email": "michael.auerbach@hs-esslingen.de",
+          "phone": null,
+          "linkedin": "https://www.linkedin.com/in/prof-dr-michael-auerbach-7103a4154/",
+          "profile": "https://www.hs-esslingen.de/personen/michael-auerbach"
+        },
+        {
+          "initials": "FB",
+          "name": "Prof. Dr.-Ing. Franz Berndt",
+          "role": "Hochschule Esslingen",
+          "text": "Professor for vehicle dynamics, powertrains and motorsport; heads the complete-vehicle laboratory. Until 2024 performance development engineer at Mercedes-AMG High Performance Powertrains.",
+          "photo": "img/franz-berndt.jpg",
+          "email": "franz.berndt@hs-esslingen.de",
+          "phone": null,
+          "linkedin": "https://www.linkedin.com/in/dr-franz-berndt/",
+          "profile": "https://www.hs-esslingen.de/personen/franz-berndt"
+        }
+      ]
     }
   ],
   "meeting": {
-    "summary": "Richard's visit: three ideas (TimeAttackr, LOAD-ENCODE-AI, Polymer Microtubes)",
+    "summary": "Esslingen visit: MICROTUBES, LOAD-ENCODE-AI and TimeAttackr",
     "date": "2026-12-09",
-    "start": "10:00",
-    "end": "12:00",
+    "start": "11:00",
+    "end": "15:00",
     "timezone": "Europe/Berlin",
-    "time_confirmed": false,
-    "location": "",
+    "time_confirmed": true,
+    "location": "Hochschule Esslingen, Esslingen am Neckar",
     "location_confirmed": false,
-    "agenda_intro": "A proposal for how we would use the time. Tell us if you would rather weight it differently.",
+    "sequence": 1,
+    "agenda_intro": "The plan for the day. Tell us if you would like to change anything.",
     "agenda": [
-      {"minutes": 10, "item": "Welcome and a short round of introductions"},
-      {"minutes": 40, "item": "TimeAttackr: the lap, what runs today, the market, the ask"},
-      {"minutes": 30, "item": "LOAD-ENCODE-AI: the method, the evidence so far, the team and the plan"},
-      {"minutes": 20, "item": "Polymer Microtubes: the idea and the first results"},
-      {"minutes": 20, "item": "Open discussion: your view, possible next steps"}
+      {"minutes": 30, "item": "Welcome with Philip. Pitch: MICROTUBES, polymer hollow-fibre heat exchangers"},
+      {"minutes": 30, "item": "Tim Martini joins. Pitch: LOAD-ENCODE-AI, designing for how fleets are really used"},
+      {"minutes": 60, "item": "Lunch in Esslingen's old town"},
+      {"minutes": 30, "item": "Pitch: TimeAttackr, a race engineer for every team"},
+      {"minutes": 30, "item": "Questions and discussion: your view, possible next steps"},
+      {"minutes": 60, "item": "Tour: Rennstall Esslingen, the Formula Student team, and the test benches, including the tyre test bench"}
     ]
   }
 }

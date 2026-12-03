@@ -43,12 +43,18 @@ a.tile:hover{transform:translateY(-3px);border-color:var(--sc);box-shadow:0 18px
 .tile .cta svg{width:16px;height:16px;transition:transform .2s}
 a.tile:hover .cta svg{transform:translateX(4px)}
 .tile.soon{border-style:dashed}.tile.soon .cta{color:var(--muted)}
-.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
-.person{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:22px;border:1px solid var(--line);border-radius:18px;background:rgba(17,24,33,.6)}
-.person i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,rgba(87,233,255,.28),rgba(255,92,120,.28));font-style:normal;font-weight:700;letter-spacing:.02em}
+h3.grp{margin:30px 0 14px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h3.grp:first-of-type{margin-top:0}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.person{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:22px;border:1px solid var(--line);border-radius:18px;background:rgba(17,24,33,.6)}
+.person i,.person img{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,rgba(87,233,255,.28),rgba(255,92,120,.28));font-style:normal;font-weight:700;letter-spacing:.02em;box-shadow:0 0 0 2px rgba(170,195,215,.18)}
 .person b{display:block;font-size:18px}
 .person span{display:block;color:var(--acc);font-size:14px;font-weight:600;margin:2px 0 8px}
 .person p{margin:0;color:var(--soft);font-size:15px}
+ul.contact{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+ul.contact a{color:var(--soft);text-decoration:none;border-bottom:1px solid var(--line);overflow-wrap:anywhere;transition:color .2s,border-color .2s}
+ul.contact a:hover{color:#fff;border-color:var(--acc)}
+ul.contact a[target]::after{content:' \2197';font-size:12px;opacity:.7}
 .meet{display:grid;grid-template-columns:minmax(260px,1fr) 2fr;gap:18px;align-items:start}
 .when{padding:24px;border:1px solid var(--line);border-radius:18px;background:rgba(17,24,33,.6)}
 .when b{display:block;font-size:22px;letter-spacing:-.02em;line-height:1.2}
@@ -96,9 +102,7 @@ footer a{color:var(--soft)}
 <section id="people">
   <h2>Who you will meet</h2>
   <p class="sub">{{people_intro}}</p>
-  <div class="people">
 {{people}}
-  </div>
 </section>
 
 <section id="wednesday">

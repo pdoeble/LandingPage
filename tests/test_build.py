@@ -35,9 +35,45 @@ class BuildTest(unittest.TestCase):
         self.assertIn('<meta name="robots" content="noindex, nofollow">', self.html)
         self.assertNotIn("<script", self.html)
         self.assertNotIn('<link rel="stylesheet"', self.html)
-        loads = re.findall(r"""(?:src|href)=["'](https?://[^"']+)""", self.html)
+        # Nothing is loaded from elsewhere: every src is a file of this repository.
+        for src in re.findall(r"""src=["']([^"']+)""", self.html):
+            self.assertFalse(re.match(r"(?:https?:)?//", src), src)
+            self.assertTrue((ROOT / src).is_file(), src)
+        # Every outbound link comes from content.json.
+        links = re.findall(r"""href=["'](https?://[^"']+)""", self.html)
         allowed = {p["url"] for p in self.content["projects"] if p.get("url")} | {self.content["site"]["url"]}
-        self.assertEqual(set(loads) - allowed, set())
+        for member in self.members():
+            allowed |= {member[k] for k in ("linkedin", "profile") if member.get(k)}
+        self.assertEqual(set(links) - allowed, set())
+
+    @classmethod
+    def members(cls) -> list[dict]:
+        return [m for group in cls.content["people"] for m in group["members"]]
+
+    def test_every_person_has_a_card_with_contacts(self) -> None:
+        for member in self.members():
+            self.assertIn(f'<b>{member["name"]}</b>', self.html)
+            if member.get("photo"):
+                self.assertIn(f'<img src="{member["photo"]}"', self.html)
+            if member.get("email"):
+                self.assertIn(f'href="mailto:{member["email"]}"', self.html)
+            if member.get("phone"):
+                uri = build.tel_uri(member["phone"])
+                self.assertRegex(uri, r"^tel:\+\d+$")
+                self.assertIn(f'href="{uri}"', self.html)
+        for group in self.content["people"]:
+            self.assertIn(f'<h3 class="grp">{group["group"]}</h3>', self.html)
+
+    def test_phone_numbers_must_be_international(self) -> None:
+        self.assertEqual(build.tel_uri("+49 172 8456611"), "tel:+491728456611")
+        with self.assertRaises(ValueError):
+            build.tel_uri("0172 8456611")
+
+    def test_missing_photo_fails_the_build(self) -> None:
+        content = copy.deepcopy(self.content)
+        content["people"][0]["members"][0]["photo"] = "img/does-not-exist.jpg"
+        with self.assertRaises(ValueError):
+            build.render(content)
 
     def test_every_project_has_a_tile(self) -> None:
         for project in self.content["projects"]:
@@ -59,22 +95,38 @@ class BuildTest(unittest.TestCase):
 
     def test_unconfirmed_time_is_visible_and_tentative(self) -> None:
         content = copy.deepcopy(self.content)
-        content["meeting"]["time_confirmed"] = False
-        content["meeting"]["location_confirmed"] = False
+        content["meeting"].update({"time_confirmed": False, "location_confirmed": False, "location": ""})
         html, ics, _ = build.render(content)
         self.assertIn("Time to be confirmed", html.decode())
         self.assertIn("Location to be confirmed", html.decode())
-        self.assertIn("STATUS:TENTATIVE", ics.decode())
-        self.assertIn("(tentative)", ics.decode())
+        cal = ics.decode().replace("\r\n ", "")  # unfold
+        self.assertIn("STATUS:TENTATIVE", cal)
+        self.assertIn("(tentative)", cal)
+
+    def test_confirmed_time_with_open_meeting_point(self) -> None:
+        content = copy.deepcopy(self.content)
+        content["meeting"].update({"time_confirmed": True, "location_confirmed": False,
+                                   "location": "Hochschule Esslingen"})
+        html, ics, _ = build.render(content)
+        self.assertIn("Hochschule Esslingen · exact meeting point to follow", html.decode())
+        cal = ics.decode().replace("\r\n ", "")
+        self.assertIn("STATUS:CONFIRMED", cal)
+        self.assertIn("LOCATION:Hochschule Esslingen", cal)
+        self.assertIn("Exact meeting point to follow.", cal)
+        self.assertNotIn("(tentative)", cal)
+
+    def test_calendar_entry_carries_the_sequence(self) -> None:
+        self.assertIn(f'SEQUENCE:{self.content["meeting"].get("sequence", 0)}\r\n', self.cal)
 
     def test_confirmed_time_gives_clock_times(self) -> None:
         content = copy.deepcopy(self.content)
+        total = sum(item["minutes"] for item in content["meeting"]["agenda"])
         content["meeting"].update({"time_confirmed": True, "location_confirmed": True,
                                    "location": "Hochschule Esslingen, Building X, Room 1",
-                                   "start": "10:00", "end": "12:00"})
+                                   "start": "10:00", "end": f"{10 + total // 60:02d}:{total % 60:02d}"})
         html, ics, _ = build.render(content)
         text = html.decode()
-        self.assertIn("10:00–12:00 CET", text)
+        self.assertIn(f"10:00–{content['meeting']['end']} CET", text)
         self.assertIn("<b>10:00</b>", text)
         self.assertIn("Hochschule Esslingen, Building X, Room 1", text)
         self.assertIn("STATUS:CONFIRMED", ics.decode())

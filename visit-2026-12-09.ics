@@ -23,19 +23,21 @@ END:VTIMEZONE
 BEGIN:VEVENT
 UID:visit-2026-12-09@pdoeble.github.io
 DTSTAMP:20261203T000000Z
-DTSTART;TZID=Europe/Berlin:20261209T100000
-DTEND;TZID=Europe/Berlin:20261209T120000
-SUMMARY:Richard's visit: three ideas (TimeAttackr\, LOAD-ENCODE-AI\, Polyme
- r Microtubes) (tentative)
-DESCRIPTION:Three ideas: TimeAttackr\, LOAD-ENCODE-AI\, Polymer Microtubes.
- \n\nTime to be confirmed\; the agenda shows durations.\nAgenda:\n- 10 min 
-  Welcome and a short round of introductions\n- 40 min  TimeAttackr: the la
- p\, what runs today\, the market\, the ask\n- 30 min  LOAD-ENCODE-AI: the 
- method\, the evidence so far\, the team and the plan\n- 20 min  Polymer Mi
- crotubes: the idea and the first results\n- 20 min  Open discussion: your 
- view\, possible next steps\n\nPages: https://pdoeble.github.io/LandingPage
- /
+SEQUENCE:1
+DTSTART;TZID=Europe/Berlin:20261209T110000
+DTEND;TZID=Europe/Berlin:20261209T150000
+SUMMARY:Esslingen visit: MICROTUBES\, LOAD-ENCODE-AI and TimeAttackr
+DESCRIPTION:Three ideas: TimeAttackr\, LOAD-ENCODE-AI\, MICROTUBES.\n\nAgen
+ da:\n- 11:00  Welcome with Philip. Pitch: MICROTUBES\, polymer hollow-fibr
+ e heat exchangers\n- 11:30  Tim Martini joins. Pitch: LOAD-ENCODE-AI\, des
+ igning for how fleets are really used\n- 12:00  Lunch in Esslingen's old t
+ own\n- 13:00  Pitch: TimeAttackr\, a race engineer for every team\n- 13:30
+   Questions and discussion: your view\, possible next steps\n- 14:00  Tour
+ : Rennstall Esslingen\, the Formula Student team\, and the test benches\, 
+ including the tyre test bench\n\nExact meeting point to follow.\n\nPages: 
+ https://pdoeble.github.io/LandingPage/
+LOCATION:Hochschule Esslingen\, Esslingen am Neckar
 URL:https://pdoeble.github.io/LandingPage/
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 END:VEVENT
 END:VCALENDAR
